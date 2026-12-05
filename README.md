@@ -1,12 +1,12 @@
-# Repetition Studio
+# Repetition
 
-Repetition Studio is a browser-based creative tool by [Second Realm](https://secondrealm.art). It builds typographic compositions by repeating words and phrases across a canvas. Each pass varies the placement, scale, system font, and color. You set the constraints and can regenerate the layout as you work.
+Repetition is a browser-based creative tool by [Second Realm](https://secondrealm.art). It builds typographic compositions by repeating words and phrases across a canvas. Each pass varies the placement, scale, system font, and color. You set the constraints and can regenerate the layout as you work.
 
 [Open the live application](https://secondrealm.art/tools/repetition)
 
-![Repetition Studio with its controls open beside a generated typographic composition](docs/repetition-editor.jpg)
+![Repetition with its controls open beside a generated typographic composition](docs/repetition-editor.jpg)
 
-Use Repetition Studio to generate a field of repeated text. For manual, layer-by-layer typography, see [TYPE](https://github.com/secondrealm/type).
+Use Repetition to generate a field of repeated text. For manual, layer-by-layer typography, see [TYPE](https://github.com/secondrealm/type).
 
 ## Make a composition
 
@@ -48,7 +48,7 @@ See the [architecture and audit notes](docs/architecture.md) for the composition
 
 ## Deployment
 
-Repetition Studio deploys independently through Vercel’s Git integration. See the [deployment and website integration notes](docs/architecture.md#deployment-and-website-integration) for project settings, local development, releases, and rollback.
+Repetition deploys independently through Vercel’s Git integration. See the [deployment and website integration notes](docs/architecture.md#deployment-and-website-integration) for project settings, local development, releases, and rollback.
 
 ## License
 

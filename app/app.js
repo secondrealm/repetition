@@ -340,7 +340,7 @@
             const downloadUrl = URL.createObjectURL(blob);
             const downloadLink = document.createElement('a');
             downloadLink.href = downloadUrl;
-            downloadLink.download = 'repetition-studio.jpg';
+            downloadLink.download = 'repetition.jpg';
             downloadLink.hidden = true;
             document.body.append(downloadLink);
             downloadLink.click();

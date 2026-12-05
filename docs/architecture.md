@@ -1,6 +1,6 @@
 # Architecture and audit
 
-Repetition Studio’s source was extracted from `public/code/repetition.html` in the Second Realm website. At extraction, the source file matched the deployed HTML byte for byte. The original URL, `/code/repetition.html`, now redirects to [secondrealm.art/tools/repetition](https://secondrealm.art/tools/repetition).
+Repetition’s source was extracted from `public/code/repetition.html` in the Second Realm website. At extraction, the source file matched the deployed HTML byte for byte. The original URL, `/code/repetition.html`, now redirects to [secondrealm.art/tools/repetition](https://secondrealm.art/tools/repetition).
 
 | File | Responsibility |
 | --- | --- |
