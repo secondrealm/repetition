@@ -1,0 +1,329 @@
+:root {
+    color-scheme: dark;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #444;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#artwork {
+    z-index: 0;
+}
+
+.panel {
+    position: fixed;
+    z-index: 2;
+    inset: 1rem auto 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    width: min(22rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow: hidden;
+    color: #f7f7f7;
+    background: rgb(22 22 24 / 94%);
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 0.8rem;
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 35%);
+    backdrop-filter: blur(12px);
+}
+
+.panel-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 15%);
+}
+
+.panel-header h1 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+#panelToggle {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.header-actions,
+.hidden-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.hidden-controls {
+    position: fixed;
+    z-index: 3;
+    top: 1rem;
+    left: 1rem;
+    max-width: calc(100vw - 2rem);
+    flex-wrap: wrap;
+}
+
+#copyStatusHidden {
+    flex-basis: 100%;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 1px 3px #000;
+}
+
+.hidden-controls[hidden] {
+    display: none;
+}
+
+.panel-body {
+    overflow-y: auto;
+    padding: 0 1rem 1rem;
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.hidden-controls button {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.8rem;
+    color: #151515;
+    background: rgb(241 241 241 / 94%);
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 30%);
+    font: 600 0.9rem Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+.hidden-controls button:hover {
+    background: #d7eaff;
+}
+
+#randomizeAllHidden {
+    width: 2.5rem;
+    padding: 0;
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+.hidden-controls button:focus-visible {
+    outline: 2px solid #82c7ff;
+    outline-offset: 2px;
+}
+
+.panel button,
+.panel input {
+    font: inherit;
+}
+
+.panel button {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.7rem;
+    color: #151515;
+    background: #f1f1f1;
+    border: 0;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.panel button:hover {
+    background: #d7eaff;
+}
+
+.panel button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.panel :focus-visible {
+    outline: 2px solid #82c7ff;
+    outline-offset: 2px;
+}
+
+.panel details {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 15%);
+}
+
+.panel summary {
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.palette {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+}
+
+.palette-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.palette-row input[type="color"] {
+    width: 100%;
+    min-width: 0;
+    height: 2.35rem;
+    padding: 0.15rem;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 0.35rem;
+    cursor: pointer;
+}
+
+.palette-row button {
+    min-height: 2rem;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.78rem;
+}
+
+.section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.55rem;
+}
+
+.section-actions button,
+.word-form button {
+    font-size: 0.82rem;
+}
+
+.panel fieldset {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 0.5rem;
+}
+
+.panel fieldset label,
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+}
+
+.panel input[type="checkbox"],
+.panel input[type="radio"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #82c7ff;
+}
+
+.setting {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+}
+
+.setting label,
+.setting-heading {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.setting input[type="range"] {
+    width: 100%;
+    accent-color: #82c7ff;
+}
+
+.setting output {
+    color: #d4d4d4;
+    font-size: 0.82rem;
+}
+
+.word-form {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.55rem;
+}
+
+.word-form input[type="text"] {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    padding: 0.6rem;
+    color: #171717;
+    background: #fff;
+    border: 1px solid #aaa;
+    border-radius: 0.4rem;
+}
+
+.word-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.word-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 100%;
+    padding: 0.25rem 0.3rem 0.25rem 0.55rem;
+    color: #eee;
+    background: rgb(255 255 255 / 10%);
+    border: 1px solid rgb(255 255 255 / 17%);
+    border-radius: 999px;
+    font-size: 0.78rem;
+}
+
+.word-chip span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.word-chip button {
+    min-height: 1.5rem;
+    width: 1.5rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+#status {
+    min-height: 1.1em;
+    margin: 0.6rem 0 0;
+    color: #c9e8ff;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 480px) {
+    .panel {
+        inset: 0.5rem auto 0.5rem 0.5rem;
+        width: min(21rem, calc(100vw - 1rem));
+        max-height: calc(100vh - 1rem);
+    }
+}

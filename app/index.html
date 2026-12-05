@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+Repetition Studio
+Copyright (c) 2026 Eric Rhodes
+SPDX-License-Identifier: MIT
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#222222">
+    <link rel="icon" href="data:,">
+    <title>Repetition Studio</title>
+    <meta name="author" content="Eric Rhodes (Second Realm)">
+    <meta name="description" content="Create and explore generative text artwork with Repetition Studio by Eric Rhodes.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Eric Rhodes">
+    <meta property="og:title" content="Repetition Studio">
+    <meta property="og:description" content="Create and explore generative text artwork with Repetition Studio by Eric Rhodes.">
+    <meta name="twitter:site" content="@SecondRealm">
+    <meta name="twitter:title" content="Repetition Studio">
+    <meta name="twitter:description" content="Create and explore generative text artwork with Repetition Studio by Eric Rhodes.">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./composition.js" defer></script>
+    <script src="./app.js" defer></script>
+</head>
+<body>
+    <canvas id="artwork" aria-hidden="true"></canvas>
+
+    <aside class="panel" aria-label="Artwork controls">
+        <header class="panel-header">
+            <h1>Repetition Studio</h1>
+            <div class="header-actions">
+                <button id="randomizeAll" type="button">Randomize</button>
+                <button id="panelToggle" type="button" aria-label="Hide controls" title="Hide controls">×</button>
+            </div>
+        </header>
+        <div class="panel-body">
+            <details open>
+                <summary>Colors</summary>
+                <div class="setting">
+                    <label class="setting-heading" for="backgroundColor">Background color</label>
+                    <div class="palette">
+                        <div class="palette-row"><input id="backgroundColor" type="color" value="#444444"></div>
+                    </div>
+                </div>
+                <div class="setting">
+                    <span class="setting-heading">Text colors</span>
+                </div>
+                <div class="palette" id="textPalette">
+                    <div class="palette-row"><input type="color" value="#888888" aria-label="Text color 1"></div>
+                    <div class="palette-row"><input type="color" value="#eeeeee" aria-label="Text color 2"></div>
+                    <div class="palette-row"><input type="color" value="#cccccc" aria-label="Text color 3"></div>
+                    <div class="palette-row"><input type="color" value="#333333" aria-label="Text color 4"></div>
+                    <div class="palette-row"><input type="color" value="#222222" aria-label="Text color 5"></div>
+                </div>
+                <div class="section-actions">
+                    <button type="button" data-add-color="textPalette">Add color</button>
+                    <button type="button" id="randomizeColors">Randomize colors</button>
+                </div>
+            </details>
+
+            <details open>
+                <summary>Words and layout</summary>
+                <form class="word-form" id="wordForm">
+                    <input id="wordInput" type="text" maxlength="80" placeholder="Add a word or phrase" aria-label="Add a word or phrase" required>
+                    <button type="submit">Add</button>
+                </form>
+                <ul class="word-list" id="wordList" aria-label="Words in the artwork"></ul>
+                <div class="setting">
+                    <label for="wordCount">Words on canvas</label>
+                    <input id="wordCount" type="range" min="50" max="3000" step="50" value="1000">
+                    <output id="wordCountOutput" for="wordCount">1000</output>
+                </div>
+                <fieldset id="wordDirections">
+                    <legend class="setting-heading">Direction for all words</legend>
+                    <label><input type="radio" name="wordDirection" value="horizontal" checked> Horizontal</label>
+                    <label><input type="radio" name="wordDirection" value="vertical"> Vertical</label>
+                    <label><input type="radio" name="wordDirection" value="diagonal45"> Diagonal (45°)</label>
+                    <label><input type="radio" name="wordDirection" value="diagonal135"> Diagonal (135°)</label>
+                    <label><input type="radio" name="wordDirection" value="random"> Random rotation</label>
+                </fieldset>
+                <label class="toggle-label setting">
+                    <input id="flipWords" type="checkbox">
+                    Flip word direction
+                </label>
+                <div class="section-actions">
+                    <button id="regenerate" type="button">Regenerate layout</button>
+                </div>
+            </details>
+
+            <p id="status" role="status" aria-live="polite"></p>
+            <div class="section-actions">
+                <button id="saveAsJpegPanel" type="button">Save as JPEG</button>
+                <button id="copyArtworkPanel" type="button">Copy to clipboard</button>
+            </div>
+        </div>
+    </aside>
+    <div class="hidden-controls" id="hiddenControls" hidden>
+        <button class="show-controls" id="showControls" type="button">Show controls</button>
+        <button id="saveAsJpeg" type="button" aria-label="Save artwork as JPEG" title="Save artwork as JPEG">Save as JPEG</button>
+        <button id="copyArtwork" type="button" aria-label="Copy artwork to clipboard">Copy to clipboard</button>
+        <button id="randomizeAllHidden" type="button" aria-label="Randomize everything" title="Randomize everything">↻</button>
+        <p id="copyStatusHidden" role="status" aria-live="polite"></p>
+    </div>
+</body>
+</html>
