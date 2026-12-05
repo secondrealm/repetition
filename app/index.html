@@ -39,9 +39,31 @@ SOFTWARE.
     <meta name="twitter:site" content="@SecondRealm">
     <meta name="twitter:title" content="Repetition Studio">
     <meta name="twitter:description" content="Create and explore generative text artwork with Repetition Studio by Eric Rhodes.">
-    <link rel="stylesheet" href="./style.css">
-    <script src="./composition.js" defer></script>
-    <script src="./app.js" defer></script>
+    <template id="repetition-assets">
+      <link rel="stylesheet" href="./style.css">
+      <script src="./composition.js"></script>
+      <script src="./app.js"></script>
+    </template>
+    <script type="module">
+      // Keep URLs inert until the browser knows the public asset base.
+      const base = new URL(location.pathname === "/tools/repetition" ? "/tools/repetition/" : "./", location.href);
+      const assets = document.querySelector("#repetition-assets").content;
+      const stylesheet = assets.querySelector("link").cloneNode();
+      stylesheet.href = new URL(stylesheet.getAttribute("href"), base);
+      const styled = new Promise((resolve) => {
+        stylesheet.addEventListener("load", resolve, { once: true });
+        stylesheet.addEventListener("error", resolve, { once: true });
+      });
+      document.head.append(stylesheet);
+      await styled;
+
+      for (const asset of assets.querySelectorAll("script")) {
+        const script = document.createElement("script");
+        script.async = false;
+        script.src = new URL(asset.getAttribute("src"), base);
+        document.head.append(script);
+      }
+    </script>
 </head>
 <body>
     <canvas id="artwork" aria-hidden="true"></canvas>
