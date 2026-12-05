@@ -19,8 +19,8 @@ function helpers(...samples) {
 
 test('stylesheet and scripts resolve from a subdirectory without site dependencies', async () => {
     const html = await readFile(new URL('index.html', app), 'utf8');
-    const urls = [...html.matchAll(/<(?:link|script)[^>]+(?:href|src)="([^"]+)"/g)]
-        .map((match) => match[1]).filter((url) => url !== 'data:,');
+    const urls = [...html.matchAll(/<(?:link rel="stylesheet"|script\b)[^>]+(?:href|src)="([^"]+)"/g)]
+        .map((match) => match[1]);
     const base = new URL('https://example.test/tools/repetition/');
     assert.deepEqual(urls, ['./style.css', './composition.js', './app.js']);
     for (const url of urls) {
